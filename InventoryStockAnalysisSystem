@@ -1,0 +1,75 @@
+inventory = [
+    {"item_id": 1, "name": "Item A", "stock": 50, "sales": 10},
+    {"item_id": 2, "name": "Item B", "stock": 20, "sales": 5},
+    {"item_id": 3, "name": "Item C", "stock": 0, "sales": 2},
+    {"item_id": 4, "name": "Item D", "stock": 15, "sales": 7},
+]
+
+RESTOCK_THRESHOLD = 5
+
+def display_inventory():
+    print("\nCurrent Inventory:")
+    for item in inventory:
+        print(f"ID: {item['item_id']}, Name: {item['name']}, Stock: {item['stock']}, Sales: {item['sales']}")
+
+def record_sale():
+    try:
+        item_id = int(input("Enter the Item ID to record sale: "))
+        quantity = int(input("Enter the quantity sold: "))
+        for item in inventory:
+            if item['item_id'] == item_id:
+                if item['stock'] >= quantity:
+                    item['stock'] -= quantity
+                    item['sales'] += quantity
+                    print(f"Recorded sale of {quantity} units of {item['name']}.")
+                else:
+                    print(f"Not enough stock to sell {quantity} units of {item['name']}.")
+                return
+        print("Item not found.")
+    except ValueError:
+        print("Invalid input. Please enter numeric values.")
+
+def show_restocking_alerts():
+    print("\nRestocking Alerts:")
+    alerts_found = False
+    for item in inventory:
+        if item['stock'] <= RESTOCK_THRESHOLD:
+            print(f"Restock Alert: {item['name']} (ID: {item['item_id']}) has low stock ({item['stock']} units).")
+            alerts_found = True
+    if not alerts_found:
+        print("No alerts! All stock levels are sufficient.")
+
+def show_item_wise_summary():
+    print("\nItem-wise Summary:")
+    for item in inventory:
+        print(f"Item: {item['name']}")
+        print(f"  Stock Level: {item['stock']}")
+        print(f"  Total Sales: {item['sales']}")
+        print()
+
+def main():
+    while True:
+        print("\nInventory Management System")
+        print("1. View Inventory")
+        print("2. Record a Sale")
+        print("3. Show Restocking Alerts")
+        print("4. Show Item-wise Summary")
+        print("5. Exit")
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == '1':
+            display_inventory()
+        elif choice == '2':
+            record_sale()
+        elif choice == '3':
+            show_restocking_alerts()
+        elif choice == '4':
+            show_item_wise_summary()
+        elif choice == '5':
+            print("Exiting the system. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please select a valid option.")
+
+if __name__ == "__main__":
+    main()
